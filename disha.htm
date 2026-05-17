@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Disha 💫</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+      overflow:hidden;
+      color:white;
+    }
+
+    .container{
+      width:90%;
+      max-width:450px;
+      padding:35px;
+      border-radius:25px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      box-shadow:0 8px 40px rgba(0,0,0,0.4);
+      text-align:center;
+      animation: fadeIn 1s ease;
+    }
+
+    h1{
+      margin-bottom:20px;
+      font-size:2rem;
+      color:#f8fafc;
+    }
+
+    p{
+      margin-bottom:20px;
+      color:#dbeafe;
+      line-height:1.6;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border:none;
+      outline:none;
+      border-radius:14px;
+      margin-bottom:20px;
+      font-size:1rem;
+      background:rgba(255,255,255,0.15);
+      color:white;
+    }
+
+    input::placeholder{
+      color:#cbd5e1;
+    }
+
+    button{
+      padding:12px 22px;
+      border:none;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:1rem;
+      margin:10px;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .btn{
+      background:#8b5cf6;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:#7c3aed;
+    }
+
+    .happy{
+      background:#22c55e;
+      color:white;
+    }
+
+    .upset{
+      background:#ef4444;
+      color:white;
+    }
+
+    .message{
+      margin-top:25px;
+      font-size:1.1rem;
+      line-height:1.8;
+      color:#f8fafc;
+      animation: fadeIn 1s ease;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .glow{
+      position:absolute;
+      width:300px;
+      height:300px;
+      background:#7c3aed;
+      filter:blur(120px);
+      opacity:0.3;
+      border-radius:50%;
+      top:-100px;
+      right:-100px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="glow"></div>
+
+  <div class="container">
+
+    <div id="loginBox">
+      <h1>Hey Disha ✨</h1>
+      <p>
+        Enter the sum of your date of birth to continue 💜
+      </p>
+
+      <input type="number" id="answer" placeholder="Enter the number..." />
+
+      <button class="btn" onclick="checkAnswer()">
+        Enter
+      </button>
+
+      <p id="errorMsg"></p>
+    </div>
+
+    <div id="moodBox" class="hidden">
+      <h1>How are you feeling today?</h1>
+
+      <button class="happy" onclick="showHappy()">
+        😊 Happy
+      </button>
+
+      <button class="upset" onclick="showUpset()">
+        😔 Upset
+      </button>
+
+      <div class="message" id="finalMessage"></div>
+    </div>
+
+  </div>
+
+  <script>
+
+    function checkAnswer(){
+      let ans = document.getElementById("answer").value;
+
+      if(ans == 7){
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("moodBox").classList.remove("hidden");
+      }
+      else{
+        document.getElementById("errorMsg").innerHTML =
+        "Don't be sloth 😒";
+      }
+    }
+
+    function showHappy(){
+      document.getElementById("finalMessage").innerHTML =
+      "Yo Yo Disha 💜<br><br>You are doing good. I am not human, but still I love you ✨";
+    }
+
+    function showUpset(){
+      document.getElementById("finalMessage").innerHTML =
+      "Disha, it's just a phase 🌙<br><br>You will pass through it. Just keep showing up. The universe is watching your actions ✨<br><br>You have the ability to finish everything even in the last hour 💪";
+    }
+
+  </script>
+
+</body>
+</html>
